@@ -1,4 +1,4 @@
-const { getMoodFromText, createChatMessage } = require("./companion-state");
+const desktop = window.companionDesktop;
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message");
 const messages = document.getElementById("messages");
@@ -26,15 +26,15 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = input.value.trim();
   if (!text) return;
-  addMessage(createChatMessage(text, "user"));
-  const currentMood = getMoodFromText(text);
+  addMessage(desktop.createChatMessage(text, "user"));
+  const currentMood = desktop.getMoodFromText(text);
   mood.textContent = ({happy:"😊 You made me smile",caring:"💜 I'm here with you",surprised:"😮 Oh, really?",thinking:"🤔 Let me think",neutral:"😊 I'm listening"})[currentMood];
   avatar.dataset.mood = currentMood;
   const reply = companionReply(text);
-  window.setTimeout(() => addMessage(createChatMessage(reply, "companion")), 350);
+  window.setTimeout(() => addMessage(desktop.createChatMessage(reply, "companion")), 350);
   input.value = "";
 });
 
-document.getElementById("pin").addEventListener("click", () => window.companionDesktop.setPinned(true));
-document.getElementById("minimize").addEventListener("click", () => window.companionDesktop.minimize());
-document.getElementById("close").addEventListener("click", () => window.companionDesktop.close());
+document.getElementById("pin").addEventListener("click", () => desktop.setPinned(true));
+document.getElementById("minimize").addEventListener("click", () => desktop.minimize());
+document.getElementById("close").addEventListener("click", () => desktop.close());
