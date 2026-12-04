@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code AI Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="companion-shell">
+    <header class="topbar">
+      <span class="status"><i></i> YOUR COMPANION</span>
+      <nav><button id="pin" title="Toggle always on top">📌</button><button id="minimize" title="Minimize">−</button><button id="close" title="Close">×</button></nav>
+    </header>
+    <section class="stage">
+      <div class="glow"></div>
+      <div class="avatar" id="avatar" aria-label="Animated companion">
+        <div class="hair hair-back"></div>
+        <div class="neck"></div>
+        <div class="body"><div class="shirt"></div><div class="collar"></div></div>
+        <div class="head">
+          <div class="hair hair-top"></div>
+          <div class="brow left"></div><div class="brow right"></div>
+          <div class="eye left"><span></span></div><div class="eye right"><span></span></div>
+          <div class="nose"></div><div class="cheek left"></div><div class="cheek right"></div>
+          <div class="mouth" id="mouth"></div>
+        </div>
+      </div>
+      <div class="mood" id="mood">😊 Ready when you are</div>
+    </section>
+    <section class="chat">
+      <div class="messages" id="messages"><p class="bubble companion">Hey! I'm here. What shall we work on today? ✨</p></div>
+      <form id="chat-form">
+        <input id="message" autocomplete="off" placeholder="Talk to me..." aria-label="Message">
+        <button type="submit">➤</button>
+      </form>
+      <p class="hint">Chat demo · AI and voice connections come next</p>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
